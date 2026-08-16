@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xanaanada Caruurta Xakiim Bin Xizaam</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #f0f7f4;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .main-container {
+      max-width: 1300px;
+      width: 100%;
+      background: white;
+      border-radius: 30px;
+      box-shadow: 0 20px 40px rgba(0, 40, 20, 0.15);
+      overflow: hidden;
+      padding: 2rem 2rem 3rem;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    /* LOGO CONTAINER */
+    .logo-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-box {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1e6b4a, #2d8a5c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 16px rgba(0, 80, 40, 0.3);
+      transition: 0.3s;
+      border: 3px solid #f0c040;
+    }
+
+    .logo-box:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 24px rgba(0, 80, 40, 0.5);
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .logo-placeholder {
+      color: white;
+      font-size: 2.5rem;
+      font-weight: bold;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+
+    .logo-upload-text {
+      font-size: 0.75rem;
+      color: #2a7a55;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .logo-input {
+      display: none;
+    }
+
+    .header-text {
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      color: #1e3a2b;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* ADMIN LOGIN BUTTON */
+    .admin-login-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #333;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 50px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      z-index: 1000;
+      transition: 0.3s;
+    }
+
+    .admin-login-btn:hover {
+      background: #555;
+      transform: scale(1.05);
+    }
+
+    /* ADMIN MODAL */
+    .admin-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .admin-modal.active {
+      display: flex;
+    }
+
+    .admin-modal-content {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      animation: modalIn 0.3s ease;
+    }
+
+    @keyframes modalIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .admin-modal-icon {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, #1e6b4a, #2d8a5c);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+    }
+
+    .admin-modal-icon i {
+      font-size: 2rem;
+      color: #ffd700;
+    }
+
+    .admin-modal h2 {
+      font-size: 1.5rem;
+      color: #1e3a2b;
+      margin-bottom: 0.5rem;
+    }
+
+    .admin-modal p {
+      color: #666;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .admin-modal input {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #d2e8db;
+      border-radius: 12px;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .admin-modal input:focus {
+      border-color: #2d8a5c;
+      box-shadow: 0 0 0 4px rgba(45, 138, 92, 0.15);
+    }
+
+    .admin-modal-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-admin-login {
+      flex: 1;
+      background: #1e6b4a;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-admin-login:hover {
+      background: #155a3c;
+    }
+
+    .btn-admin-cancel {
+      flex: 1;
+      background: #95a5a6;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-admin-cancel:hover {
+      background: #7f8c8d;
+    }
+
+    /* ===== MODERN REGISTRATION FORM SECTION ===== */
+    .registration-section {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 30px;
+      padding: 3rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 20px 50px rgba(102, 126, 234, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .registration-section::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      right: -20%;
+      width: 400px;
+      height: 400px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: float 6s infinite;
+    }
+
+    .registration-section::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -20%;
+      width: 350px;
+      height: 350px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: float 8s infinite reverse;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(30px, -20px); }
+    }
+
+    .registration-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .registration-icon {
+      width: 80px;
+      height: 80px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      backdrop-filter: blur(10px);
+      border: 3px solid rgba(255, 255, 255, 0.4);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .registration-icon i {
+      font-size: 2.5rem;
+      color: white;
+    }
+
+    .registration-title {
+      font-size: 2.5rem;
+      color: white;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .registration-subtitle {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-top: 0.5rem;
+      font-weight: 500;
+    }
+
+    .grid-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 15px 20px;
+      backdrop-filter: blur(20px);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      transition: 0.3s;
+    }
+
+    .input-group:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.4);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .input-group label {
+      font-weight: 700;
+      color: white;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .input-group label i {
+      color: #ffd700;
+      font-size: 1rem;
+      width: 20px;
+      text-align: center;
+    }
+
+    .input-group input, .input-group select {
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.95);
+      transition: 0.3s;
+      outline: none;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .input-group input:focus, .input-group select:focus {
+      box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.5);
+      transform: scale(1.02);
+    }
+
+    .input-group input::placeholder {
+      color: #999;
+    }
+
+    .input-group select option {
+      color: #333;
+      background: white;
+    }
+
+    .month-year-container {
+      display: flex;
+      gap: 10px;
+    }
+
+    .month-year-container select {
+      flex: 1;
+    }
+
+    .btn-register {
+      background: linear-gradient(135deg, #ffd700 0%, #ffb300 100%);
+      color: #333;
+      border: none;
+      padding: 18px 40px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 1.3rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: 0.3s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      box-shadow: 0 15px 30px rgba(255, 215, 0, 0.4);
+      margin-top: 2rem;
+      position: relative;
+      z-index: 1;
+      text-transform: uppercase;
+    }
+
+    .btn-register:hover {
+      background: linear-gradient(135deg, #ffc800 0%, #ffa000 100%);
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(255, 215, 0, 0.6);
+    }
+
+    .btn-register i {
+      font-size: 1.5rem;
+    }
+
+    /* ===== TABLE SECTION ===== */
+    .table-section {
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+      overflow-x: auto;
+      padding: 0.5rem 0 0.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .table-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 1rem 1.5rem;
+      background: #e3f1e8;
+      border-radius: 20px 20px 0 0;
+      font-weight: 600;
+      color: #1b4d34;
+      font-size: 1.3rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 900px;
+    }
+
+    th {
+      background: #d9eadf;
+      color: #0f3d26;
+      font-weight: 700;
+      padding: 16px 12px;
+      text-align: left;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      border-bottom: 2px solid #b7cfc0;
+    }
+
+    td {
+      padding: 14px 12px;
+      border-bottom: 1px solid #e0ede5;
+      color: #1e382a;
+      font-weight: 500;
+    }
+
+    tr:hover td {
+      background: #f2faf5;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-edit {
+      background: #2196F3;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-edit:hover {
+      background: #1976D2;
+      transform: scale(1.05);
+    }
+
+    .btn-delete {
+      background: #e74c3c;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-delete:hover {
+      background: #c0392b;
+      transform: scale(1.05);
+    }
+
+    .empty-message {
+      text-align: center;
+      padding: 2.5rem;
+      color: #4c6b5a;
+      font-style: italic;
+    }
+
+    /* SCHOOL SECTION */
+    .school-section {
+      background: linear-gradient(135deg, #1a3c2e, #1e6b4a);
+      border: 3px solid #f0c040;
+      border-radius: 25px;
+      padding: 2.5rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 15px 35px rgba(30, 107, 74, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .school-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .school-title {
+      text-align: center;
+      font-size: 2.2rem;
+      color: #f0c040;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      position: relative;
+      z-index: 1;
+    }
+
+    .school-subtitle {
+      text-align: center;
+      font-size: 1.1rem;
+      color: #e0f0e8;
+      margin-bottom: 2rem;
+      font-weight: 500;
+      position: relative;
+      z-index: 1;
+    }
+
+    .school-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .school-subject-card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 15px;
+      padding: 1.2rem;
+      text-align: center;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .school-subject-card:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .school-subject-icon {
+      font-size: 2rem;
+      color: #f0c040;
+      margin-bottom: 0.8rem;
+    }
+
+    .school-subject-name {
+      font-size: 1.1rem;
+      color: white;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .school-class-badge {
+      display: inline-block;
+      background: #f0c040;
+      color: #1a3c2e;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* SCHEDULE SECTION */
+    .schedule-section {
+      background: #f0f8f4;
+      border: 2px solid #1e6b4a;
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 8px 20px rgba(30, 107, 74, 0.1);
+    }
+
+    .schedule-title {
+      text-align: center;
+      font-size: 1.8rem;
+      color: #1e4d35;
+      font-weight: 800;
+      margin-bottom: 2rem;
+      letter-spacing: 1px;
+      border-bottom: 3px solid #1e6b4a;
+      padding-bottom: 1rem;
+    }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .schedule-card {
+      background: white;
+      border-radius: 15px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      border-left: 5px solid #1e6b4a;
+    }
+
+    .schedule-card:nth-child(1) { border-left-color: #9C27B0; }
+    .schedule-card:nth-child(2) { border-left-color: #1e6b4a; }
+    .schedule-card:nth-child(3) { border-left-color: #d1495b; }
+    .schedule-card:nth-child(4) { border-left-color: #e6a817; }
+
+    .card-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #1e4d35;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-days {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+
+    .subject-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .subject-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid #e0ede5;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+      color: #1e382a;
+    }
+
+    .subject-list li:last-child { border-bottom: none; }
+    .subject-list li i { color: #2a7a55; width: 20px; text-align: center; }
+
+    .note-box {
+      background: #fff3cd;
+      border: 2px solid #e6a817;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-top: 1.5rem;
+      text-align: center;
+      font-weight: 600;
+      color: #665200;
+      font-size: 1.1rem;
+    }
+
+    .footer-note {
+      margin-top: 2rem;
+      text-align: center;
+      color: #47705b;
+      font-size: 0.9rem;
+      border-top: 1px solid #cde2d3;
+      padding-top: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .registration-section { padding: 2rem 1rem; }
+      .registration-title { font-size: 2rem; }
+      .schedule-grid { grid-template-columns: 1fr; }
+      .school-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+      .month-year-container { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+<div class="main-container">
+  <header>
+    <!-- LOGO SECTION -->
+    <div class="logo-container">
+      <div class="logo-box" id="logoBox" onclick="document.getElementById('logoInput').click()" title="Riix si aad u geliso logo">
+        <img id="logoPreview" style="display: none;" alt="Logo">
+        <span class="logo-placeholder" id="logoPlaceholder">
+          <i class="fas fa-school" style="font-size: 2rem;"></i>
+        </span>
+      </div>
+      <span class="logo-upload-text">
+        <i class="fas fa-upload"></i> Riix logo
+      </span>
+      <input type="file" id="logoInput" class="logo-input" accept="image/*">
+    </div>
+
+    <div class="header-text">
+      <h1>XANAANADA CARURTA<br>XAKIIM BIN XIZAAM</h1>
+    </div>
+  </header>
+
+  <!-- ===== MODERN REGISTRATION FORM ===== -->
+  <div class="registration-section" id="registrationSection" style="display: none;">
+    <div class="registration-header">
+      <div class="registration-icon">
+        <i class="fas fa-user-plus"></i>
+      </div>
+      <div class="registration-title" id="formTitle">DIIWAANGELINTA ARDAYGA</div>
+      <div class="registration-subtitle" id="formSubtitle">Fadlan buuxi dhammaan xogta ardayga cusub</div>
+    </div>
+    
+    <form id="studentForm">
+      <input type="hidden" id="editId" value="">
+      <div class="grid-form">
+        <div class="input-group">
+          <label><i class="fas fa-user"></i> Magaca Koowaad ee Ardayga</label>
+          <input type="text" id="studentFirstName" placeholder="Geli magaca hore" required>
+        </div>
+        <div class="input-group">
+          <label><i class="fas fa-user"></i> Magaca Dambe ee Ardayga</label>
+          <input type="text" id="studentLastName" placeholder="Geli magaca dambe" required>
+        </div>
+        <div class="input-group">
+          <label><i class="fas fa-user-tie"></i> Magaca Koowaad ee Waalidka</label>
+          <input type="text" id="parentFirstName" placeholder="Geli magaca hore" required>
+        </div>
+        <div class="input-group">
+          <label><i class="fas fa-user-tie"></i> Magaca Dambe ee Waalidka</label>
+          <input type="text" id="parentLastName" placeholder="Geli magaca dambe" required>
+        </div>
+        <div class="input-group">
+          <label><i class="fas fa-phone-alt"></i> Numberka Waalidka</label>
+          <input type="tel" id="parentPhone" placeholder="Geli taleefanka" required>
+        </div>
+        <div class="input-group">
+          <label><i class="fas fa-calendar-check"></i> Bisha uu soo galay</label>
+          <div class="month-year-container">
+            <select id="enrollmentMonth" required>
+              <option value="">-- Bisha --</option>
+              <option value="Janaayo">Janaayo</option>
+              <option value="Febraayo">Febraayo</option>
+              <option value="Maarso">Maarso</option>
+              <option value="Abriil">Abriil</option>
+              <option value="Maajo">Maajo</option>
+              <option value="Juun">Juun</option>
+              <option value="Luuliyo">Luuliyo</option>
+              <option value="Agoosto">Agoosto</option>
+              <option value="Sebtembar">Sebtembar</option>
+              <option value="Oktoobar">Oktoobar</option>
+              <option value="Nofembar">Nofembar</option>
+              <option value="Disembar">Disembar</option>
+            </select>
+            <select id="enrollmentYear" required>
+              <option value="">-- Sanad --</option>
+              <option value="2020">2020</option>
+              <option value="2021">2021</option>
+              <option value="2022">2022</option>
+              <option value="2023">2023</option>
+              <option value="2024">2024</option>
+              <option value="2025">2025</option>
+              <option value="2026">2026</option>
+              <option value="2027">2027</option>
+              <option value="2028">2028</option>
+              <option value="2029">2029</option>
+              <option value="2030">2030</option>
+            </select>
+          </div>
+        </div>
+        <div class="input-group">
+          <label><i class="fas fa-layer-group"></i> Qeybta</label>
+          <select id="section" required>
+            <option value="">-- Dooro Qeybta --</option>
+            <option>Qeybta Iskuulka (Class 1 - Class 6)</option>
+            <option>روضة حكيم بن حزام للأطفال (Sabti - Arbaco)</option>
+            <option>Qeybta Maadada</option>
+            <option>Qeybta 1aad (Sabti - Arbaco)</option>
+            <option>Qeybta 2aad (Qamiis - Jimce)</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label><i class="fas fa-book-open"></i> Maadada</label>
+          <select id="subject" required>
+            <option value="">-- Dooro maado --</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label><i class="fas fa-school"></i> Fasalka</label>
+          <select id="classLevel" required>
+            <option value="">-- Dooro fasalka --</option>
+            <option>Pre-school</option>
+            <option>Class 1</option>
+            <option>Class 2</option>
+            <option>Class 3</option>
+            <option>Class 4</option>
+            <option>Class 5</option>
+            <option>Class 6</option>
+          </select>
+        </div>
+      </div>
+      <div style="display: flex; gap: 15px; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap;">
+        <button type="submit" class="btn-register" id="submitBtn"><i class="fas fa-save"></i> Xaree Ardayga</button>
+        <button type="button" class="btn-register" id="cancelBtn" style="background: #95a5a6; display: none;"><i class="fas fa-times"></i> Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ===== TABLE SECTION ===== -->
+  <div class="table-section">
+    <div class="table-header">
+      <i class="fas fa-list-ul"></i> Liiska Ardayda Diiwaangashan
+    </div>
+    <div style="overflow-x: auto;">
+      <table id="studentTable">
+        <thead>
+          <tr>
+            <th>Magaca Ardayga</th>
+            <th>Magaca Waalidka</th>
+            <th>Numberka Waalidka</th>
+            <th>Bisha uu soo galay</th>
+            <th>Qeybta</th>
+            <th>Maadada</th>
+            <th>Fasalka</th>
+            <th id="actionHeader" style="display: none;">Fal</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <!-- sample data will be inserted by javascript -->
+        </tbody>
+      </table>
+    </div>
+    <div id="emptyState" class="empty-message" style="display: none;">
+      <i class="fas fa-info-circle"></i> Wali ma jiraan arday la diiwaangeliyay. Fadlan isticmaal foomka kore.
+    </div>
+  </div>
+
+  <!-- QEYBTA ISKUULKA -->
+  <div class="school-section">
+    <div class="school-title">
+      <i class="fas fa-school"></i> QEYBTA ISKUULKA
+    </div>
+    <div class="school-subtitle">
+      Iskuulka Aas-aasiga — Class 1 ilaa Class 6
+    </div>
+    
+    <div class="school-grid">
+      <div class="school-subject-card">
+        <div class="school-subject-icon"><i class="fas fa-language"></i></div>
+        <div class="school-subject-name">Carabi</div>
+      </div>
+      <div class="school-subject-card">
+        <div class="school-subject-icon"><i class="fas fa-heart"></i></div>
+        <div class="school-subject-name">Tarbiyo</div>
+      </div>
+      <div class="school-subject-card">
+        <div class="school-subject-icon"><i class="fas fa-book"></i></div>
+        <div class="school-subject-name">Soomaali</div>
+      </div>
+      <div class="school-subject-card">
+        <div class="school-subject-icon"><i class="fas fa-calculator"></i></div>
+        <div class="school-subject-name">Xisaab</div>
+      </div>
+      <div class="school-subject-card">
+        <div class="school-subject-icon"><i class="fas fa-globe"></i></div>
+        <div class="school-subject-name">English</div>
+      </div>
+      <div class="school-subject-card">
+        <div class="school-subject-icon"><i class="fas fa-flask"></i></div>
+        <div class="school-subject-name">Saynis</div>
+      </div>
+      <div class="school-subject-card">
+        <div class="school-subject-icon"><i class="fas fa-users"></i></div>
+        <div class="school-subject-name">Cilmiga Bulshada</div>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 1.5rem;">
+      <span class="school-class-badge">
+        <i class="fas fa-graduation-cap"></i> Class 1 - Class 6
+      </span>
+    </div>
+  </div>
+
+  <!-- JADWAL MAADOOYINKA -->
+  <div class="schedule-section">
+    <div class="schedule-title">
+      <i class="fas fa-calendar-alt"></i> JADWALKA MAADOOYINKA
+    </div>
+    
+    <div class="schedule-grid">
+      <div class="schedule-card">
+        <div class="card-title"><i class="fas fa-baby"></i> روضة حكيم بن حزام للأطفال</div>
+        <div class="card-days"><i class="fas fa-clock"></i> Sabti - Arbaco (5 maalmood)</div>
+        <ul class="subject-list">
+          <li><i class="fas fa-star"></i> Waxbarashada Aasaasiga ah</li>
+          <li><i class="fas fa-star"></i> Ciyaaraha Waxbarasho</li>
+          <li><i class="fas fa-star"></i> Heesaha Caruurta</li>
+          <li><i class="fas fa-star"></i> Barashada Xarfaha</li>
+          <li><i class="fas fa-star"></i> Tarbiyada Caruurta</li>
+        </ul>
+      </div>
+
+      <div class="schedule-card">
+        <div class="card-title"><i class="fas fa-book-open"></i> Qeybta Maadada</div>
+        <div class="card-days"><i class="fas fa-clock"></i> Maadooyinka Aasaasiga</div>
+        <ul class="subject-list">
+          <li><i class="fas fa-check-circle"></i> Farbarka</li>
+          <li><i class="fas fa-check-circle"></i> Xifdiga</li>
+          <li><i class="fas fa-check-circle"></i> Tasxiix Qur'aanka</li>
+          <li><i class="fas fa-check-circle"></i> Ijaazada</li>
+          <li><i class="fas fa-check-circle"></i> Kutubada Aas-aasiga ah</li>
+        </ul>
+      </div>
+
+      <div class="schedule-card">
+        <div class="card-title"><i class="fas fa-book"></i> Qeybta 1aad</div>
+        <div class="card-days"><i class="fas fa-clock"></i> Sabti - Arbaco (5 maalmood)</div>
+        <ul class="subject-list">
+          <li><i class="fas fa-check-circle"></i> Farbarka</li>
+          <li><i class="fas fa-check-circle"></i> Xifdiga Quraanka</li>
+          <li><i class="fas fa-check-circle"></i> Tasxiixa Quraanka</li>
+          <li><i class="fas fa-check-circle"></i> Ijaazada</li>
+          <li><i class="fas fa-check-circle"></i> Kutubada Aas-aasiga</li>
+        </ul>
+      </div>
+
+      <div class="schedule-card">
+        <div class="card-title"><i class="fas fa-mosque"></i> Qeybta 2aad - Sharecada</div>
+        <div class="card-days"><i class="fas fa-clock"></i> Qamiis & Jimce (2 maalmood)</div>
+        <ul class="subject-list">
+          <li><i class="fas fa-check-circle"></i> Safiinaha</li>
+          <li><i class="fas fa-check-circle"></i> Naxwaha</li>
+          <li><i class="fas fa-check-circle"></i> Tafsiirka</li>
+          <li><i class="fas fa-check-circle"></i> Arbaciinka</li>
+          <li><i class="fas fa-check-circle"></i> Taysiir Axkaamu Tajwiid</li>
+          <li><i class="fas fa-check-circle"></i> Fiqiga</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <i class="fas fa-info-circle"></i> 
+      <strong>N.B:</strong> Class up to Class 6 — معهد حكيم بن حزام waxa la bixiyaa malinka Khamiista
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <i class="fas fa-shield-alt"></i> Xanaanada Caruurta Xakiim Bin Xizaam &bull; Qur'aan iyo Sunnah &bull; Nabad iyo barwaaqo
+  </div>
+</div>
+
+<!-- Admin Login Button -->
+<button class="admin-login-btn" id="adminLoginBtn">
+  <i class="fas fa-lock"></i> Admin
+</button>
+
+<!-- Admin Modal -->
+<div class="admin-modal" id="adminModal">
+  <div class="admin-modal-content">
+    <div class="admin-modal-icon">
+      <i class="fas fa-user-shield"></i>
+    </div>
+    <h2>Admin Login</h2>
+    <p>Geli password-ka si aad u maamusho ardayda</p>
+    <input type="password" id="adminPassword" placeholder="Password" />
+    <div class="admin-modal-buttons">
+      <button class="btn-admin-login" id="adminLoginConfirm"><i class="fas fa-sign-in-alt"></i> Login</button>
+      <button class="btn-admin-cancel" id="adminCancel"><i class="fas fa-times"></i> Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ===== ADMIN PASSWORD =====
+    const ADMIN_PASSWORD = 'XIZAAM'; // Password-ka cusub
+    
+    let isAdmin = false;
+    
+    // ===== LOGO UPLOAD =====
+    const logoInput = document.getElementById('logoInput');
+    const logoPreview = document.getElementById('logoPreview');
+    const logoPlaceholder = document.getElementById('logoPlaceholder');
+
+    function loadLogo() {
+      const savedLogo = localStorage.getItem('xakiim_logo');
+      if (savedLogo) {
+        logoPreview.src = savedLogo;
+        logoPreview.style.display = 'block';
+        logoPlaceholder.style.display = 'none';
+      }
+    }
+
+    logoInput.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          const imageData = event.target.result;
+          logoPreview.src = imageData;
+          logoPreview.style.display = 'block';
+          logoPlaceholder.style.display = 'none';
+          try { localStorage.setItem('xakiim_logo', imageData); } catch(err) {}
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    loadLogo();
+
+    // ===== MAADOOYINKA IYO QEYBAHA =====
+    const subjectsBySection = {
+      'Qeybta Iskuulka (Class 1 - Class 6)': ['Carabi', 'Tarbiyo', 'Soomaali', 'Xisaab', 'English', 'Saynis', 'Cilmiga Bulshada'],
+      'روضة حكيم بن حزام للأطفال (Sabti - Arbaco)': ['Waxbarashada Aasaasiga ah', 'Ciyaaraha Waxbarasho', 'Heesaha Caruurta', 'Barashada Xarfaha', 'Tarbiyada Caruurta'],
+      'Qeybta Maadada': ['Farbarka', 'Xifdiga', 'Tasxiix Qur\'aanka', 'Ijaazada', 'Kutubada Aas-aasiga ah'],
+      'Qeybta 1aad (Sabti - Arbaco)': ['Farbarka', 'Xifdiga Quraanka', 'Tasxiixa Quraanka', 'Ijaazada', 'Kutubada Aas-aasiga'],
+      'Qeybta 2aad (Qamiis - Jimce)': ['Safiinaha', 'Naxwaha', 'Tafsiirka', 'Arbaciinka', 'Taysiir Axkaamu Tajwiid', 'Fiqiga']
+    };
+
+    const sectionSelect = document.getElementById('section');
+    const subjectSelect = document.getElementById('subject');
+
+    sectionSelect.addEventListener('change', function() {
+      const selectedSection = this.value;
+      subjectSelect.innerHTML = '<option value="">-- Dooro maado --</option>';
+      if (selectedSection && subjectsBySection[selectedSection]) {
+        subjectsBySection[selectedSection].forEach(subject => {
+          const option = document.createElement('option');
+          option.value = subject;
+          option.textContent = subject;
+          subjectSelect.appendChild(option);
+        });
+      }
+    });
+
+    // ===== STUDENT DATA MANAGEMENT =====
+    const initialStudents = [
+      {
+        id: Date.now() + 1,
+        studentFirstName: 'Cali',
+        studentLastName: 'Maxamed',
+        parentFirstName: 'Maxamed',
+        parentLastName: 'Yuusuf',
+        parentPhone: '0612345678',
+        enrollmentMonth: 'Janaayo',
+        enrollmentYear: '2025',
+        section: 'Qeybta Iskuulka (Class 1 - Class 6)',
+        subject: 'Xisaab',
+        classLevel: 'Class 2'
+      },
+      {
+        id: Date.now() + 2,
+        studentFirstName: 'Safiya',
+        studentLastName: 'Axmed',
+        parentFirstName: 'Axmed',
+        parentLastName: 'Cabdi',
+        parentPhone: '0698765432',
+        enrollmentMonth: 'Febraayo',
+        enrollmentYear: '2025',
+        section: 'Qeybta 2aad (Qamiis - Jimce)',
+        subject: 'Fiqiga',
+        classLevel: 'Class 3'
+      }
+    ];
+
+    let students = [];
+    const STORAGE_KEY = 'xakiim_bin_xizaam_students';
+    
+    function loadStudents() {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (stored) {
+        try { students = JSON.parse(stored); } catch(e) { students = [...initialStudents]; }
+      } else {
+        students = [...initialStudents];
+        saveToLocalStorage();
+      }
+    }
+
+    function saveToLocalStorage() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('tableBody');
+      const emptyState = document.getElementById('emptyState');
+      const actionHeader = document.getElementById('actionHeader');
+      
+      tbody.innerHTML = '';
+      
+      if (isAdmin) {
+        actionHeader.style.display = 'table-cell';
+      } else {
+        actionHeader.style.display = 'none';
+      }
+      
+      if (students.length === 0) {
+        emptyState.style.display = 'block';
+        return;
+      } else {
+        emptyState.style.display = 'none';
+      }
+      
+      students.forEach(student => {
+        const tr = document.createElement('tr');
+        
+        const fullMonthYear = `${student.enrollmentMonth} ${student.enrollmentYear}`;
+        const fullStudentName = `${student.studentFirstName} ${student.studentLastName}`;
+        const fullParentName = `${student.parentFirstName} ${student.parentLastName}`;
+        
+        let actionCell = '';
+        if (isAdmin) {
+          actionCell = `
+            <td>
+              <div class="action-buttons">
+                <button class="btn-edit" data-id="${student.id}"><i class="fas fa-edit"></i> Edit</button>
+                <button class="btn-delete" data-id="${student.id}"><i class="fas fa-trash"></i> Tirtir</button>
+              </div>
+            </td>
+          `;
+        }
+        
+        tr.innerHTML = `
+          <td><i class="fas fa-child" style="color:#2a7a55; margin-right:6px;"></i>${escapeHtml(fullStudentName)}</td>
+          <td>${escapeHtml(fullParentName)}</td>
+          <td><i class="fas fa-phone" style="color:#2a7a55; margin-right:5px;"></i>${escapeHtml(student.parentPhone)}</td>
+          <td>${escapeHtml(fullMonthYear)}</td>
+          <td>${escapeHtml(student.section)}</td>
+          <td>${escapeHtml(student.subject)}</td>
+          <td>${escapeHtml(student.classLevel)}</td>
+          ${actionCell}
+        `;
+        
+        tbody.appendChild(tr);
+      });
+      
+      if (isAdmin) {
+        document.querySelectorAll('.btn-edit').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const id = Number(this.getAttribute('data-id'));
+            editStudent(id);
+          });
+        });
+        
+        document.querySelectorAll('.btn-delete').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const id = Number(this.getAttribute('data-id'));
+            deleteStudentById(id);
+          });
+        });
+      }
+    }
+
+    function editStudent(id) {
+      const student = students.find(s => s.id === id);
+      if (!student) return;
+      
+      document.getElementById('editId').value = id;
+      document.getElementById('studentFirstName').value = student.studentFirstName;
+      document.getElementById('studentLastName').value = student.studentLastName;
+      document.getElementById('parentFirstName').value = student.parentFirstName;
+      document.getElementById('parentLastName').value = student.parentLastName;
+      document.getElementById('parentPhone').value = student.parentPhone;
+      document.getElementById('enrollmentMonth').value = student.enrollmentMonth;
+      document.getElementById('enrollmentYear').value = student.enrollmentYear;
+      document.getElementById('section').value = student.section;
+      document.getElementById('classLevel').value = student.classLevel;
+      
+      subjectSelect.innerHTML = '<option value="">-- Dooro maado --</option>';
+      if (student.section && subjectsBySection[student.section]) {
+        subjectsBySection[student.section].forEach(subject => {
+          const option = document.createElement('option');
+          option.value = subject;
+          option.textContent = subject;
+          subjectSelect.appendChild(option);
+        });
+      }
+      document.getElementById('subject').value = student.subject;
+      
+      document.getElementById('formTitle').textContent = 'EDIT ARDAYGA';
+      document.getElementById('formSubtitle').textContent = 'Bedel xogta ardayga';
+      document.getElementById('submitBtn').innerHTML = '<i class="fas fa-save"></i> Update Ardayga';
+      document.getElementById('cancelBtn').style.display = 'inline-flex';
+      
+      document.getElementById('registrationSection').style.display = 'block';
+      document.getElementById('registrationSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetForm() {
+      document.getElementById('editId').value = '';
+      document.getElementById('studentForm').reset();
+      subjectSelect.innerHTML = '<option value="">-- Dooro maado --</option>';
+      document.getElementById('formTitle').textContent = 'DIIWAANGELINTA ARDAYGA';
+      document.getElementById('formSubtitle').textContent = 'Fadlan buuxi dhammaan xogta ardayga cusub';
+      document.getElementById('submitBtn').innerHTML = '<i class="fas fa-save"></i> Xaree Ardayga';
+      document.getElementById('cancelBtn').style.display = 'none';
+    }
+
+    function deleteStudentById(id) {
+      if (confirm('Ma hubtaa inaad tirtirto ardaygan?')) {
+        students = students.filter(s => s.id !== id);
+        saveToLocalStorage();
+        renderTable();
+      }
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Handle form submission
+    document.getElementById('studentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      if (!isAdmin) {
+        alert('Waa inaad admin tahay si aad u xareyso arday!');
+        return;
+      }
+      
+      const editId = document.getElementById('editId').value;
+      const studentFirstName = document.getElementById('studentFirstName').value.trim();
+      const studentLastName = document.getElementById('studentLastName').value.trim();
+      const parentFirstName = document.getElementById('parentFirstName').value.trim();
+      const parentLastName = document.getElementById('parentLastName').value.trim();
+      const parentPhone = document.getElementById('parentPhone').value.trim();
+      const enrollmentMonth = document.getElementById('enrollmentMonth').value;
+      const enrollmentYear = document.getElementById('enrollmentYear').value;
+      const section = document.getElementById('section').value;
+      const subject = document.getElementById('subject').value;
+      const classLevel = document.getElementById('classLevel').value;
+      
+      if (!studentFirstName || !studentLastName || !parentFirstName || !parentLastName || !parentPhone || !enrollmentMonth || !enrollmentYear || !section || !subject || !classLevel) {
+        alert('Fadlan buuxi dhammaan meelaha banaan.');
+        return;
+      }
+      
+      if (editId) {
+        const id = Number(editId);
+        const index = students.findIndex(s => s.id === id);
+        if (index !== -1) {
+          students[index] = {
+            ...students[index],
+            studentFirstName, studentLastName,
+            parentFirstName, parentLastName,
+            parentPhone, enrollmentMonth, enrollmentYear,
+            section, subject, classLevel
+          };
+        }
+        alert(`Ardayga "${studentFirstName} ${studentLastName}" si guul leh ayaa loo update gareeyay!`);
+      } else {
+        const newStudent = {
+          id: Date.now(),
+          studentFirstName, studentLastName,
+          parentFirstName, parentLastName,
+          parentPhone, enrollmentMonth, enrollmentYear,
+          section, subject, classLevel
+        };
+        students.push(newStudent);
+        alert(`Ardayga "${studentFirstName} ${studentLastName}" si guul leh ayaa loo xareeyay!`);
+      }
+      
+      saveToLocalStorage();
+      renderTable();
+      resetForm();
+    });
+
+    document.getElementById('cancelBtn').addEventListener('click', resetForm);
+
+    // ===== ADMIN LOGIN =====
+    const adminLoginBtn = document.getElementById('adminLoginBtn');
+    const adminModal = document.getElementById('adminModal');
+    const adminLoginConfirm = document.getElementById('adminLoginConfirm');
+    const adminCancel = document.getElementById('adminCancel');
+    const adminPassword = document.getElementById('adminPassword');
+
+    adminLoginBtn.addEventListener('click', function() {
+      adminModal.classList.add('active');
+      adminPassword.value = '';
+      adminPassword.focus();
+    });
+
+    adminCancel.addEventListener('click', function() {
+      adminModal.classList.remove('active');
+    });
+
+    adminLoginConfirm.addEventListener('click', function() {
+      if (adminPassword.value === ADMIN_PASSWORD) {
+        isAdmin = true;
+        adminModal.classList.remove('active');
+        document.getElementById('registrationSection').style.display = 'block';
+        renderTable();
+        alert('Admin login guul leh! Hadda waad maamuli kartaa ardayda.');
+      } else {
+        alert('Password khalad ah!');
+      }
+    });
+
+    adminPassword.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        adminLoginConfirm.click();
+      }
+    });
+
+    loadStudents();
+    renderTable();
+  })();
+</script>
+</body>
+</html>
